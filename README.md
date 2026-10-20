@@ -69,10 +69,11 @@ a hypothesis until its pass/fail bar is committed and pushed, because a bar stil
 your working tree can be amended once you've seen the result. Trials are counted and the
 significance test is deflated for them.
 
-**Eight hypotheses registered, five graded, all five failed.** They're published with their
-registrations and verdicts intact. The one I'd point at first misses its own bar by 0.0057
-Sharpe and then argues, against my interest, that the criterion it nearly passed is the
-least robust of the three.
+**Eight hypotheses registered, five graded, four missed their bars.** The fifth prints FAIL
+but confirms its hypothesis, because its criteria were written the wrong way round. All five
+are published with their registrations and verdicts intact. The one I'd point at first
+misses its own bar by 0.0057 Sharpe and then argues, against my interest, that the
+criterion it nearly passed is the least robust of the three.
 
 **[Cointegration Pairs Study](https://github.com/thirdbrew/coint-pairs-study)** &nbsp;·&nbsp; `Python` `pandas` `NumPy`
 
