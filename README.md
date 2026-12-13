@@ -1,16 +1,9 @@
 ### Hey, I'm Charlie
 
-I study Industrial and Systems Engineering at Georgia Tech (AI and operations research
-concentration, FinTech minor). I build simulations, optimization models and statistical
+I study Industrial and Systems Engineering at Georgia Tech. I build simulations, optimization models and statistical
 tests, then check whether they hold up.
 
-The habit that shows up in all of it: I decide what "working" means *before* I run the
-test, then report the result against that bar. Sometimes the answer is that my idea
-doesn't work. Those results are in my repos too, and they're the ones I learned the most
-from.
-
-In summer 2026 I was a Global Innovation Intern at Americold, building simulation and
-slotting tools for cold-chain warehouse throughput. On my own time I research systematic
+I have built building simulation with slotting tools for cold-chain warehouse throughput. On my own time I research systematic
 trading strategies and publish the results, including the ones that failed. The research
 I can publish is below, with the warehouse work on synthetic data.
 
