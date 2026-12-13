@@ -60,6 +60,10 @@ This consists of a 70/30 equity and trend following strategy, a swing strategy, 
 
 **8 registered, 5 graded, 4 missed.** The fifth failed but actually confirmed its hypothesis because the criteria was defined backwards. All 5, as well as the initial registrations, are published. One failed by 0.0057 Sharpe and then, against my interest, argued the criterion was the least robust of the three.
 
+**[Kalshi Favourite Bid Test](https://github.com/thirdbrew/kalshi-favourite-bid-test)** &nbsp;·&nbsp; `Python` `pytest`
+
+A forward paper test of one question: does resting a bid once a day on the favourite in a Kalshi market earn more than zero after fees? The code only reads public market data and has no way to place an order, and a test fails the build if that changes. The rules were fixed in code two weeks before the first counted day. Fills are replayed against the public trade record, and the readout uses a bootstrap clustered by event with Benjamini-Hochberg control. 202 tests. **No result yet.** The first period finished logging on 2026-12-02 and has not been read out. The repository holds code only, not the collected data.
+
 ---
 
 <sub>Figures represent outputs of the backtest or simulation during the stated period with the cost assumptions. Some of the projects run on synthetic data; the README files will indicate which ones.</sub>
