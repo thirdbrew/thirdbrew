@@ -1,11 +1,8 @@
 ### Hey, I'm Charlie
 
-I study Industrial and Systems Engineering at Georgia Tech. I build simulations, optimization models and statistical
-tests, then check whether they hold up.
+I am studying Industrial and Systems Engineering at Georgia Tech, creating simulations, optimization models, and statistical tests and verifying their correctness.
 
-I have built building simulation with slotting tools for cold-chain warehouse throughput. On my own time I research systematic
-trading strategies and publish the results, including the ones that failed. The research
-I can publish is below, with the warehouse work on synthetic data.
+I created a simulation modeling use of slotting tools to assess cold-chain warehouse throughput. Outside of my school work, I research systematic trading strategies and share the results, including the failures. Some of these results are detailed below. The warehouse example was evaluated on synthetic data.
 
 ---
 
@@ -37,69 +34,32 @@ I can publish is below, with the warehouse work on synthetic data.
 
 **[Warehouse Layer-Pick Slotting Engine](https://github.com/thirdbrew/layer-pick-slotting)** &nbsp;·&nbsp; `Python` `discrete-event sim`
 
-Which pallet should occupy which pick face, right now, and what moves next. A rules engine
-that emits advisory ADD/REMOVE/WAIT calls against a live floor state, plus a simulator that
-replays a full pick day against them. 84 modules, 295 tests, runs end to end on a seeded
-synthetic site. The customer feed it was developed against is not in the repository in any
-form, at any point in its history. On seed 7 its default policy takes the floor from a **77% dead-slot
-rate to 12%**, and the waved layer-pick rate from 26.3% to 40.0%, weighted by the layers
-actually waved rather than averaged across hours. The opt-in resupply-rack policy reaches
-10% and 48.3%.
+This determines what pallet should currently go in what pick face, and then the following move. It contains a rules engine that creates advisory ADD/REMOVE/WAIT calls on the status of the floor and a simulator that simulates a full pick day. 84 modules, 295 tests, and it completely runs on a seeded synthetic warehouse. It was developed on a customer's dataset which is not included in the repository or its history. On seed 7 the default policy decreased dead slots on the floor from **77% to 12%**, and increased the waved layer-pick rate from 26.3% to 40.0% (weighted by layers actually waved rather than an hourly average). It can be configured to also use a resupply rack policy, on which dead slots on the floor decrease to 10% and the layer-pick rate increases to 48.3%.
 
-Every rule is a pure function over one snapshot, which is what makes attribution possible:
-drop one rule, re-run, read what it was worth. That is how I caught the real problem. The
-first version I published moved dead slots 40pp and the layer-pick rate by exactly zero,
-every hour of the simulated day. The rule that fills a freed face was disabled by default
-and gated a second time, so the engine could evict and nothing else. The number I had led
-with was the one that couldn't tell.
+Every rule is a pure function over a snapshot. Because of this attribution is possible. If you want to see what a rule is worth, drop it and run the simulation again. This is how I identified the error in the first version I published. Dead slots were improved 40pp but there was zero change in the layer-pick rate during the entire day's simulation. This was because the rule to fill the freed face was disabled by default and gated a second time, and so the engine only evicted. The number I had led with couldn't tell.
 
 **[Cointegration Pairs Study](https://github.com/thirdbrew/coint-pairs-study)** &nbsp;·&nbsp; `Python` `pandas` `NumPy`
 
-Does pairs trading survive honest statistics? On a point-in-time S&P 500 universe (829
-tickers, 2011–2026), a naive cointegration screen calls **173,594** pairs significant where
-chance alone predicts **122,920**. After Benjamini–Hochberg FDR control 1,446 survive, and
-traded out of sample they return Sharpe **−0.25** against a pre-registered bar of 0.50,
-and still −0.19 at zero cost.
+Are stats with some teeth to them sufficient to identify successful pairs trades? On the point-in-time universe of 829 tickers in the S&P 500 from 2011 to 2026, **173,594** pairs appear to be cointegrated, while only **122,920** would be expected by chance. Applying Benjamini-Hochberg FDR control further reduces the number of cointegrated pairs to 1,446. When traded on out of sample data, the pairs generated Sharpe ratios of **-0.25** and -0.19, with the latter involving zero cost. The pre-registered bar was 0.50.
 
-Each of the three hypotheses was frozen and pushed to a remote before the run that grades it. An adversarial
-review then reversed one of the published conclusions: the trading path normalised its
-z-score with a statistic computed from the future. The reversal is documented, not patched.
+Before evaluation of each of the three hypotheses, a freeze was made and pushed. An adversarial review later found the trading path normalized its z-score using forward looking statistics, which reversed one published conclusion. This reversal is documented, not quietly patched.
 
 **[Limit Order Book & Market Making](https://github.com/thirdbrew/lob-market-maker)** &nbsp;·&nbsp; `Python` `pytest`
 
-A price-time-priority matching engine, a synthetic market with informed traders in it, and
-two market makers compared on a risk/return frontier. **The naive fixed spread dominates
-the Avellaneda–Stoikov closed form at 7 of 7 risk levels**, and the P&L decomposition says
-why: adverse selection. A-S prices inventory risk, and its derivation contains no informed
-traders. 56 tests.
+This simulation tests two market makers operating in a price-time-priority market with both informed and noise traders. **Naive market making using a fixed bid-ask spread outperforms market making based on the closed form solution proposed by Avellaneda and Stoikov in 7 out of 7 risk levels tested.** Decomposing the profits of each market maker shows adverse selection is the reason for this. Avellaneda and Stoikov incorporate the risk of the inventory they hold, and in their model, no traders have better information than they do. 56 tests.
 
 **[Realistic Backtesting Engine](https://github.com/thirdbrew/Back-Testing-Engine)** &nbsp;·&nbsp; `Python` `pandas` `NumPy`
 
-A bar-by-bar equity backtester built so lookahead bias is impossible by construction rather
-than by remembering to avoid it. One place in the engine turns a decision into a fill, and
-it can only act on the previous bar's target. Every fill pays half-spread, slippage, and
-commission, all applied against the trader, which is the honest direction.
+A bar by bar equity backtesting engine where lookahead bias is impossible. Many backtesters allow for lookahead bias by allowing the strategy to make a decision based on the current bar's close, and then taking a position at that price. This backtesting engine avoids this by allowing a strategy to make a decision, which is then used to generate a 'target' for the next bar, and when that target changes, it is executed. Half-spread, slippage, and commissions are always against the user.
 
-I used it on a naive EMA(5/8) crossover. It returned **+6.7% over five years against +134%
-for buy-and-hold**, with a worse drawdown and a mean daily return you can't distinguish
-from zero. That's the result, and documenting it cleanly was the point.
+Using this engine, I evaluated a naive EMA(5/8) strategy over 5 years. It showed a **+6.7% gain against +134% for a buy-and-hold strategy**, with higher maximum drawdown and close to zero average daily gain.
 
 **[Systematic Trading Research](https://github.com/thirdbrew/systematic-trading-research)** &nbsp;·&nbsp; `Python` `pandas` `SciPy`
 
-A 70/30 equity + trend-following allocation, a swing sleeve, and the statistical machinery
-that decides whether either is worth funding. The pre-registration harness refuses to grade
-a hypothesis until its pass/fail bar is committed and pushed, because a bar still sitting in
-your working tree can be amended once you've seen the result. Trials are counted and the
-significance test is deflated for them.
+This consists of a 70/30 equity and trend following strategy, a swing strategy, and code used to evaluate both of these strategies. To avoid testing strategies after the fact, the pre-registration module will only test a strategy once the parameters defining success have been committed and pushed. Tests are counted, and the significance level will be appropriately adjusted down.
 
-**Eight hypotheses registered, five graded, four missed their bars.** The fifth prints FAIL
-but confirms its hypothesis, because its criteria were written the wrong way round. All five
-are published with their registrations and verdicts intact. The one I'd point at first
-misses its own bar by 0.0057 Sharpe and then argues, against my interest, that the
-criterion it nearly passed is the least robust of the three.
+**8 registered, 5 graded, 4 missed.** The fifth failed but actually confirmed its hypothesis because the criteria was defined backwards. All 5, as well as the initial registrations, are published. One failed by 0.0057 Sharpe and then, against my interest, argued the criterion was the least robust of the three.
 
 ---
 
-<sub>Figures are backtest or simulation output over a stated window, with stated costs and
-assumptions. Several projects run on synthetic data, and each README says which.</sub>
-
+<sub>Figures represent outputs of the backtest or simulation during the stated period with the cost assumptions. Some of the projects run on synthetic data; the README files will indicate which ones.</sub>
