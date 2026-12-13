@@ -103,4 +103,3 @@ criterion it nearly passed is the least robust of the three.
 <sub>Figures are backtest or simulation output over a stated window, with stated costs and
 assumptions. Several projects run on synthetic data, and each README says which.</sub>
 
-<sub>[charlesbmay3@gmail.com](mailto:charlesbmay3@gmail.com)</sub>
