@@ -46,7 +46,7 @@ Before evaluation of each of the three hypotheses, a freeze was made and pushed.
 
 **[Limit Order Book & Market Making](https://github.com/thirdbrew/lob-market-maker)** &nbsp;·&nbsp; `Python` `pytest`
 
-This simulation tests two market makers operating in a price-time-priority market with both informed and noise traders. **Naive market making using a fixed bid-ask spread outperforms market making based on the closed form solution proposed by Avellaneda and Stoikov in 7 out of 7 risk levels tested.** Decomposing the profits of each market maker shows adverse selection is the reason for this. Avellaneda and Stoikov incorporate the risk of the inventory they hold, and in their model, no traders have better information than they do. 56 tests.
+This simulation tests two market makers operating in a price-time-priority market with both informed and noise traders. **Naive market making using a fixed bid-ask spread outperforms market making based on the closed form solution proposed by Avellaneda and Stoikov in 6 out of 7 risk levels tested. The 7th can't be compared.** Their formula quotes too close to the mid, so adverse selection costs it more than it earns in spread. Avellaneda and Stoikov incorporate the risk of the inventory they hold, and in their model, no traders have better information than they do. 98 tests.
 
 **[Realistic Backtesting Engine](https://github.com/thirdbrew/Back-Testing-Engine)** &nbsp;·&nbsp; `Python` `pandas` `NumPy`
 
